@@ -207,7 +207,7 @@ def show_result(data, prices, notes, source=None):
 
 def show_prediction(bundle):
     st.subheader('Прогноз цены')
-    mode = st.radio('способ ввода', ['csv-файл', 'ввести вручную'], horizontal=True)
+    mode = st.radio('способ ввода', ['csv-файл', 'ввести вручную'], horizontal=True, key='input_mode')
 
     if mode == 'csv-файл':
         st.caption(
@@ -306,12 +306,13 @@ def main():
     bundle = load_bundle()
     train = clean_train(load_train(), bundle)
 
-    tab_eda, tab_predict, tab_weights = st.tabs(['данные', 'прогноз', 'веса модели'])
-    with tab_eda:
+    section = st.radio('раздел', ['данные', 'прогноз', 'веса модели'], horizontal=True, label_visibility='collapsed', key='section')
+    st.divider()
+    if section == 'данные':
         show_eda(train)
-    with tab_predict:
+    elif section == 'прогноз':
         show_prediction(bundle)
-    with tab_weights:
+    else:
         show_weights(bundle)
 
 
